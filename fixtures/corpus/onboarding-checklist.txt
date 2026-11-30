@@ -1,0 +1,17 @@
+Bluepeak Systems — New Hire Onboarding Checklist
+
+BEFORE DAY ONE
+- Sign the offer letter and complete the I-9 document check.
+- IT creates your accounts: company email, Slack, and the IT portal.
+
+DAY ONE
+- Arrive at the Austin office at 9:30 AM and check in with IT.
+- Pick up your laptop: a Lenovo ThinkPad X1 Carbon, pre-imaged with the
+  VPN client and company applications.
+- Set your password (minimum 14 characters) and enroll in MFA.
+
+FIRST WEEK
+- Meet your onboarding buddy (assigned by your manager).
+- Complete the security awareness training in the IT portal.
+- Shadow two client calls with your team.
+- Friday: 30-minute check-in with your manager.

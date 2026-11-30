@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Knowledge Base — Demo</title>
+<style>
+  :root { --teal:#0e7c86; --dark:#1a2b33; --mid:#41565f; --gray:#8496a0;
+          --line:#d7e2e5; --bg:#f6f9fa; --amber:#9a6a12; --amberbg:#fdf6e0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--dark);
+         background:var(--bg); }
+  .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 40px; }
+  header { border-bottom:3px solid var(--teal); padding-bottom:12px;
+           display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
+  header .brand { font-size:20px; font-weight:800; color:var(--teal); }
+  header .brand span { color:var(--dark); font-weight:600; }
+  header .stats { font-size:12px; color:var(--gray); }
+  .grid { display:grid; grid-template-columns:1fr 292px; gap:22px; margin-top:20px; }
+  @media (max-width:820px){ .grid { grid-template-columns:1fr; } }
+  .tagline { font-size:13px; color:var(--mid); margin-bottom:14px; line-height:1.5; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip { font-size:12.5px; border:1px solid var(--teal); color:var(--teal); background:#fff;
+          border-radius:20px; padding:6px 12px; cursor:pointer; }
+  .chip:hover { background:var(--teal); color:#fff; }
+  .thread { display:flex; flex-direction:column; gap:12px; min-height:180px; }
+  .q { align-self:flex-end; background:var(--teal); color:#fff; border-radius:14px 14px 2px 14px;
+       padding:10px 14px; max-width:85%; font-size:14.5px; line-height:1.45; }
+  .a { align-self:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px 14px 14px 2px;
+       padding:12px 15px; max-width:92%; font-size:14.5px; line-height:1.55; }
+  .a.declined { background:var(--amberbg); border-color:#e8d48a; color:var(--amber); font-weight:600; }
+  .a .meta { margin-top:8px; font-size:11px; color:var(--gray); font-weight:400; }
+  .src { display:inline-block; background:#eef4f5; border:1px solid var(--line); color:var(--teal);
+         border-radius:4px; padding:0 5px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .ask { display:flex; gap:8px; margin-top:16px; }
+  .ask input { flex:1; font-size:15px; padding:12px 14px; border:1px solid var(--line);
+               border-radius:10px; outline:none; }
+  .ask input:focus { border-color:var(--teal); }
+  .ask button { background:var(--teal); color:#fff; border:none; font-size:15px; font-weight:700;
+                padding:12px 22px; border-radius:10px; cursor:pointer; }
+  .ask button:disabled { opacity:.5; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  .card h3 { font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:var(--teal); margin-bottom:10px; }
+  .doc { display:flex; justify-content:space-between; align-items:center; font-size:12.5px;
+         padding:4px 0; border-bottom:1px solid #eef3f4; }
+  .doc:last-child { border-bottom:none; }
+  .badge { font-size:10px; font-weight:700; border-radius:4px; padding:1px 6px; color:#fff; background:#8496a0; }
+  .badge.gdrive { background:#1a73e8; } .badge.notion { background:#111; }
+  .badge.dropbox { background:#0061ff; } .badge.local { background:#8496a0; }
+  .score { display:flex; justify-content:space-between; font-size:13px; padding:4px 0; }
+  .score b { font-variant-numeric:tabular-nums; }
+  .empty { font-size:12.5px; color:var(--gray); line-height:1.5; }
+  .syncbtn { width:100%; background:var(--teal); color:#fff; border:none; font-size:14px;
+             font-weight:700; padding:10px; border-radius:8px; cursor:pointer; }
+  .syncbtn:disabled { opacity:.5; }
+  #syncstatus { font-size:12px; color:var(--mid); margin-top:8px; line-height:1.5; min-height:16px; }
+  .mode { display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+          font-size:12.5px; padding:5px 0; border-bottom:1px solid #eef3f4; }
+  .mode:last-child { border-bottom:none; }
+  .mode p { color:var(--gray); font-size:11.5px; line-height:1.45; }
+  .tag { font-size:10px; font-weight:700; border-radius:4px; padding:1px 6px; white-space:nowrap;
+         background:#e6f2f3; color:var(--teal); }
+  .tag.opt { background:#f1ede2; color:var(--amber); }
+  footer { margin-top:26px; font-size:12px; color:var(--gray); text-align:center; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Knowledge Base <span>· ask your documents</span></div>
+    <div class="stats" id="stats">loading…</div>
+  </header>
+
+  <div class="grid">
+    <main>
+      <p class="tagline">Ask in plain language. Every answer cites its source —
+        and when the documents don’t say, it says so.</p>
+      <div class="chips" id="chips"></div>
+      <div class="thread" id="thread"></div>
+      <form class="ask" id="askform">
+        <input id="question" type="text" placeholder="Ask about the documents…" autocomplete="off">
+        <button id="send" type="submit">Ask</button>
+      </form>
+    </main>
+
+    <aside>
+      <div class="card">
+        <h3>Sources &amp; sync</h3>
+        <button class="syncbtn" id="syncbtn"
+          title="Pull the current files from every connected source (Google Drive, Notion, Dropbox), rebuild the index, and serve the new answers immediately. If any source fails, nothing changes — the current index stays live.">
+          Sync now</button>
+        <div id="syncstatus"></div>
+        <div style="margin-top:8px">
+          <div class="mode"><div><b>Manual</b><p>This button — sync on demand.</p></div><span class="tag">built in</span></div>
+          <div class="mode"><div><b>Scheduled</b><p>The same sync on a timer — hourly or nightly. Set once at deployment.</p></div><span class="tag">built in</span></div>
+          <div class="mode"><div><b>Event-driven</b><p>Drive / Dropbox change notifications trigger a sync within minutes.</p></div><span class="tag opt">optional</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Documents in this KB</h3>
+        <div id="docs"><p class="empty">No store yet — run ingest first.</p></div>
+      </div>
+      <div class="card">
+        <h3>Measured results</h3>
+        <div id="eval"><p class="empty">Run <i>scripts/run_eval.py</i> and the scores appear here.</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Demo corpus: a fictional company’s handbook, policies, pricing and product docs.<br>
+    Answers are generated only from the documents above — nothing else.</footer>
+</div>
+
+<script>
+const SUGGESTIONS = [
+  "How many PTO days do employees get per year?",
+  "How many total days off — PTO plus company holidays?",
+  "What is the Enterprise plan price?",
+  "What is the CEO's salary?",
+  "Which VPN vendor does the company use?"
+];
+const thread = document.getElementById('thread');
+const input = document.getElementById('question');
+const send = document.getElementById('send');
+
+function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function renderAnswer(text){
+  let h = esc(text);
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/\[([^\]]+\.(?:md|txt|html|docx|xlsx|pdf))\]/g, '<span class="src">$1</span>');
+  return h.replace(/\n/g, '<br>');
+}
+function addQ(q){
+  const d = document.createElement('div'); d.className = 'q'; d.textContent = q;
+  thread.appendChild(d); d.scrollIntoView({behavior:'smooth', block:'end'});
+}
+function addA(r){
+  const d = document.createElement('div');
+  d.className = 'a' + (r.declined ? ' declined' : '');
+  d.innerHTML = renderAnswer(r.answer) +
+    '<div class="meta">top score ' + Number(r.top_score).toFixed(2) + ' · mode ' + esc(r.mode || '') + '</div>';
+  thread.appendChild(d); d.scrollIntoView({behavior:'smooth', block:'end'});
+}
+async function ask(q){
+  q = (q || '').trim(); if (!q) return;
+  addQ(q); input.value = ''; send.disabled = true;
+  try {
+    const resp = await fetch('/ask', {method:'POST', headers:{'Content-Type':'application/json'},
+                                      body: JSON.stringify({question: q})});
+    addA(await resp.json());
+  } catch (e) {
+    addA({answer:'The service did not answer — is the store built (scripts/ingest.py) and the API running?',
+          declined:true, top_score:0, mode:'error'});
+  }
+  send.disabled = false; input.focus();
+}
+document.getElementById('askform').addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+const chips = document.getElementById('chips');
+SUGGESTIONS.forEach(q => {
+  const b = document.createElement('button'); b.className = 'chip'; b.textContent = q;
+  b.addEventListener('click', () => ask(q)); chips.appendChild(b);
+});
+async function loadMeta(){
+  try {
+    const m = await (await fetch('/api/meta')).json();
+    const stats = document.getElementById('stats');
+    if (m.store) stats.textContent = m.documents.length + ' documents · ' + m.store.chunks +
+      ' chunks · embeddings: ' + m.store.embed_mode + (m.sync ? ' · synced ' + new Date(m.sync.synced_at).toLocaleString() : '');
+    else stats.textContent = 'no store built yet';
+    if (m.documents.length) {
+      document.getElementById('docs').innerHTML = m.documents.map(d =>
+        '<div class="doc"><span>' + esc(d.file) + '</span><span class="badge ' + esc(d.source) + '">' +
+        esc(d.source) + '</span></div>').join('');
+    }
+    if (m.eval) {
+      const rows = [['Factual recall', m.eval.factual_key_recall],
+                    ['Cross-document recall', m.eval.crossdoc_key_recall],
+                    ['Superseded-version correct', m.eval.superseded_correct],
+                    ['Citation accuracy', m.eval.citation_accuracy],
+                    ['Trap questions declined', m.eval.trap_decline_rate]];
+      document.getElementById('eval').innerHTML =
+        rows.map(r => '<div class="score"><span>' + r[0] + '</span><b>' + Number(r[1]).toFixed(2) + '</b></div>').join('') +
+        '<p class="empty" style="margin-top:6px">Fixed ' + m.eval.questions + '-question set, scored mechanically. No LLM judge.</p>';
+    }
+  } catch (e) { /* page still works without meta */ }
+}
+const syncbtn = document.getElementById('syncbtn');
+const syncstatus = document.getElementById('syncstatus');
+syncbtn.addEventListener('click', async () => {
+  syncbtn.disabled = true; syncstatus.textContent = 'Syncing…';
+  try {
+    const r = await (await fetch('/api/sync', {method:'POST'})).json();
+    const parts = Object.entries(r.per_source || {}).map(([k, v]) => k + ' ' + v.pulled).join(' · ');
+    if (r.ok && r.stage === 'done') {
+      syncstatus.textContent = 'Synced: ' + parts + ' — ' + r.total_files + ' files, ' +
+        r.total_chunks + ' chunks. New documents are live.';
+    } else if (r.ok) {
+      syncstatus.textContent = r.message + ' (' + parts + ')';
+    } else {
+      const errs = Object.entries(r.per_source || {})
+        .flatMap(([k, v]) => v.errors.map(e => k + ': ' + e.error)).join('; ');
+      syncstatus.textContent = r.message + (errs ? ' ' + errs : '');
+    }
+    loadMeta();
+  } catch (e) {
+    syncstatus.textContent = 'Sync failed — the service did not answer.';
+  }
+  syncbtn.disabled = false;
+});
+loadMeta(); input.focus();
+</script>
+</body>
+</html>

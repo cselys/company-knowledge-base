@@ -1,0 +1,20 @@
+Bluepeak Systems — Organization and Contacts (2026)
+
+LEADERSHIP
+- CEO: Dana Whitfield
+- CTO: Marcus Yeung
+- VP Operations: Priya Nair
+- VP Sales: Tom Alvarez
+
+DEPARTMENTS (headcount)
+- Engineering: 46
+- Support: 22
+- Sales: 18
+- Operations: 14
+- G&A (Finance, HR, Admin): 18
+
+CONTACTS
+- IT help desk: support@bluepeak.example
+- Security incidents: security@bluepeak.example
+- HR: hr@bluepeak.example
+- Headquarters: 1200 Congress St, Austin, TX

@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-11-30T05:25:19.430851+00:00",
+  "note": "ALL NUMBERS ARE SYNTHETIC AND ILLUSTRATIVE. No real market data, no real symbols, no trading-performance claim. The strategy is a toy SMA crossover that exists only to demonstrate the harness.",
+  "data": {
+    "symbols": [
+      "SYN1",
+      "SYN2",
+      "SYN3",
+      "SYN4"
+    ],
+    "bars_per_symbol": 240,
+    "date_range": [
+      "2025-01-02",
+      "2025-12-03"
+    ],
+    "strategy": "long-only SMA(10) vs SMA(30) crossover, signal at close, execution at next open, 5 bps commission + 2 bps slippage per trade"
+  },
+  "ingestion": {
+    "session_symbol": "SYN1",
+    "ticks_generated": 23400,
+    "minute_bars": 390,
+    "bars_expected": 390,
+    "reconciled": true
+  },
+  "clean": {
+    "n_trades": 12,
+    "win_rate": 0.625,
+    "total_return": 0.1459,
+    "sharpe": 0.8043,
+    "max_drawdown": -0.204
+  },
+  "leaky": {
+    "n_trades": 12,
+    "win_rate": 0.75,
+    "total_return": 0.2334,
+    "sharpe": 1.1815,
+    "max_drawdown": -0.1668,
+    "note": "INVALID \u2014 caught by the lookahead check. Shown only to prove the harness catches it."
+  },
+  "per_symbol": {
+    "SYN1": {
+      "clean": {
+        "n_trades": 2,
+        "win_rate": 0.5,
+        "total_return": 0.035,
+        "sharpe": 0.314,
+        "max_drawdown": -0.1656
+      },
+      "leaky": {
+        "n_trades": 2,
+        "win_rate": 1.0,
+        "total_return": 0.065,
+        "sharpe": 0.511,
+        "max_drawdown": -0.1468
+      }
+    },
+    "SYN2": {
+      "clean": {
+        "n_trades": 4,
+        "win_rate": 0.5,
+        "total_return": 0.2457,
+        "sharpe": 1.301,
+        "max_drawdown": -0.2248
+      },
+      "leaky": {
+        "n_trades": 4,
+        "win_rate": 0.5,
+        "total_return": 0.3588,
+        "sharpe": 1.665,
+        "max_drawdown": -0.1801
+      }
+    },
+    "SYN3": {
+      "clean": {
+        "n_trades": 4,
+        "win_rate": 0.5,
+        "total_return": 0.0326,
+        "sharpe": 0.267,
+        "max_drawdown": -0.2188
+      },
+      "leaky": {
+        "n_trades": 4,
+        "win_rate": 0.5,
+        "total_return": 0.1275,
+        "sharpe": 0.73,
+        "max_drawdown": -0.1606
+      }
+    },
+    "SYN4": {
+      "clean": {
+        "n_trades": 2,
+        "win_rate": 1.0,
+        "total_return": 0.2704,
+        "sharpe": 1.335,
+        "max_drawdown": -0.2069
+      },
+      "leaky": {
+        "n_trades": 2,
+        "win_rate": 1.0,
+        "total_return": 0.3823,
+        "sharpe": 1.82,
+        "max_drawdown": -0.1796
+      }
+    }
+  },
+  "validation": {
+    "lookahead_clean": {
+      "check": "lookahead_bias",
+      "variant": "clean",
+      "status": "PASS",
+      "violations": 0,
+      "detail": "Every feature is knowable at or before its bar timestamp."
+    },
+    "lookahead_leaky": {
+      "check": "lookahead_bias",
+      "variant": "leaky",
+      "status": "FAIL",
+      "violations": 240,
+      "detail": "240 feature rows dated after their bar (asof > ts) \u2014 the strategy peeked at future data."
+    },
+    "leakage": {
+      "check": "data_leakage",
+      "status": "PASS",
+      "folds_checked": 4,
+      "detail": "All 4 walk-forward splits are clean time splits: every train window ends before its test window starts; no overlapping windows."
+    },
+    "overfitting": {
+      "check": "in_sample_overfitting",
+      "status": "WARNING",
+      "in_sample_sharpe": 0.863,
+      "out_of_sample_sharpe": 0.392,
+      "in_sample_return": 0.0619,
+      "out_of_sample_return": 0.0195,
+      "detail": "WARNING: out-of-sample performance collapsed vs in-sample (Sharpe 0.86 -> 0.39, return +6.2% -> +1.9%). The in-sample result is likely overfit \u2014 do not trust it as a forecast of future performance."
+    },
+    "walk_forward": {
+      "folds": [
+        {
+          "fold": 1,
+          "train_bars": 160,
+          "test_bars": 20,
+          "test_start": "2025-08-14",
+          "in_sample": {
+            "n_trades": 1,
+            "win_rate": 1.0,
+            "total_return": 0.047,
+            "sharpe": 0.839,
+            "max_drawdown": -0.0959
+          },
+          "out_of_sample": {
+            "n_trades": 0,
+            "win_rate": 0.0,
+            "total_return": 0.0,
+            "sharpe": 0.0,
+            "max_drawdown": 0.0
+          }
+        },
+        {
+          "fold": 2,
+          "train_bars": 180,
+          "test_bars": 20,
+          "test_start": "2025-09-11",
+          "in_sample": {
+            "n_trades": 1,
+            "win_rate": 1.0,
+            "total_return": 0.047,
+            "sharpe": 0.791,
+            "max_drawdown": -0.0959
+          },
+          "out_of_sample": {
+            "n_trades": 1,
+            "win_rate": 1.0,
+            "total_return": 0.0686,
+            "sharpe": 5.196,
+            "max_drawdown": -0.0108
+          }
+        },
+        {
+          "fold": 3,
+          "train_bars": 200,
+          "test_bars": 20,
+          "test_start": "2025-10-09",
+          "in_sample": {
+            "n_trades": 2,
+            "win_rate": 1.0,
+            "total_return": 0.1187,
+            "sharpe": 1.496,
+            "max_drawdown": -0.0959
+          },
+          "out_of_sample": {
+            "n_trades": 1,
+            "win_rate": 0.0,
+            "total_return": -0.0459,
+            "sharpe": -1.225,
+            "max_drawdown": -0.1656
+          }
+        },
+        {
+          "fold": 4,
+          "train_bars": 220,
+          "test_bars": 20,
+          "test_start": "2025-11-06",
+          "in_sample": {
+            "n_trades": 2,
+            "win_rate": 0.5,
+            "total_return": 0.035,
+            "sharpe": 0.327,
+            "max_drawdown": -0.1656
+          },
+          "out_of_sample": {
+            "n_trades": 0,
+            "win_rate": 0.0,
+            "total_return": 0.0,
+            "sharpe": 0.0,
+            "max_drawdown": 0.0
+          }
+        }
+      ],
+      "mean_in_sample": {
+        "sharpe": 0.863,
+        "total_return": 0.0619
+      },
+      "pooled_out_of_sample": {
+        "sharpe": 0.392,
+        "total_return": 0.0195,
+        "n_days": 76
+      }
+    }
+  }
+}

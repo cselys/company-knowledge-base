@@ -1,0 +1,10 @@
+.env
+__pycache__/
+results/store/
+results/eval-*.json
+# Demo videos live in GitHub Releases, not in git
+*.mp4
+# Source-sync add-on: service-account keys never enter git, and the
+# mirror is rebuilt by every sync — only the sync report is evidence.
+keys/
+fixtures/sources_mirror/

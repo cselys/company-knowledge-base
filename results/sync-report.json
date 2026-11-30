@@ -1,0 +1,67 @@
+{
+  "synced_at": "2026-11-30T06:02:46.551702+00:00",
+  "mirror": "/app/results/sources_mirror",
+  "per_source": {
+    "gdrive": {
+      "pulled": 3,
+      "skipped": [],
+      "errors": []
+    },
+    "notion": {
+      "pulled": 2,
+      "skipped": [],
+      "errors": []
+    },
+    "dropbox": {
+      "pulled": 2,
+      "skipped": [],
+      "errors": []
+    }
+  },
+  "files": [
+    {
+      "source": "gdrive",
+      "origin": "drive:1n5y9XfBw103cDMQlJtpkri8FXSW_cttJ holiday-party-announcement.md",
+      "saved_as": "holiday-party-announcement.md",
+      "bytes": 252
+    },
+    {
+      "source": "gdrive",
+      "origin": "drive:15yrk0yhdiG1nvcpLbgjrzzwyRkuDZLhM pricing-2026.xlsx",
+      "saved_as": "pricing-2026.xlsx",
+      "bytes": 5118
+    },
+    {
+      "source": "gdrive",
+      "origin": "drive:1ncsqtFWK7g9I1fWOwV2lASB1AJjmgZdi employee-handbook.md",
+      "saved_as": "employee-handbook.md",
+      "bytes": 1325
+    },
+    {
+      "source": "notion",
+      "origin": "https://app.notion.com/p/meeting-minutes-q3-1f384690ef8983baae2081e9fbbe59c9",
+      "saved_as": "meeting-minutes-q3.md",
+      "bytes": 816
+    },
+    {
+      "source": "notion",
+      "origin": "https://app.notion.com/p/support-faq-a7f84690ef89825080d7018fb81eb142",
+      "saved_as": "support-faq.md",
+      "bytes": 1039
+    },
+    {
+      "source": "dropbox",
+      "origin": "dropbox:/it-security-policy.docx",
+      "saved_as": "it-security-policy.docx",
+      "bytes": 37008
+    },
+    {
+      "source": "dropbox",
+      "origin": "dropbox:/relay-quick-reference.pdf",
+      "saved_as": "relay-quick-reference.pdf",
+      "bytes": 974
+    }
+  ],
+  "total_files": 7,
+  "total_bytes": 46532
+}

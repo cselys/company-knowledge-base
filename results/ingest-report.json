@@ -1,0 +1,55 @@
+{
+  "files": {
+    "employee-handbook.md": {
+      "chars": 1321,
+      "chunks": 7
+    },
+    "it-security-policy.docx": {
+      "chars": 673,
+      "chunks": 1
+    },
+    "meeting-minutes-q3.md": {
+      "chars": 812,
+      "chunks": 7
+    },
+    "onboarding-checklist.txt": {
+      "chars": 661,
+      "chunks": 1
+    },
+    "org-and-contacts.txt": {
+      "chars": 445,
+      "chunks": 1
+    },
+    "policy-expense.md": {
+      "chars": 521,
+      "chunks": 5
+    },
+    "policy-pto-2024.md": {
+      "chars": 406,
+      "chunks": 5
+    },
+    "policy-pto-2026.md": {
+      "chars": 631,
+      "chunks": 5
+    },
+    "policy-remote-work.md": {
+      "chars": 713,
+      "chunks": 5
+    },
+    "pricing-2026.xlsx": {
+      "chars": 321,
+      "chunks": 1
+    },
+    "relay-quick-reference.pdf": {
+      "chars": 334,
+      "chunks": 1
+    },
+    "support-faq.html": {
+      "chars": 1058,
+      "chunks": 2
+    }
+  },
+  "total_chunks": 41,
+  "embed_mode": "gemini",
+  "errors": []
+}

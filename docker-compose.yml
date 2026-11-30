@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ./services/api
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./fixtures:/app/fixtures:ro
+      - ./results:/app/results
+      - ./keys:/app/keys:ro
